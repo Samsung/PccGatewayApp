@@ -1,0 +1,25 @@
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply from: '../dep-versions.gradle'
+
+ext {
+    APPLICATION_ID = 'PccGatewayAppBaseUtil'
+}
+apply from: '../common.gradle'
+
+android {
+    namespace 'com.samsung.android.pccga.baseutil'
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            consumerProguardFiles 'proguard-rules.pro'
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}

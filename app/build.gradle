@@ -1,0 +1,47 @@
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+apply from: '../dep-versions.gradle'
+
+ext {
+    APPLICATION_ID = 'PccGatewayApp'
+}
+apply from: '../common.gradle'
+
+android {
+    namespace 'com.samsung.android.pccga'
+
+    defaultConfig {
+        applicationId "com.samsung.android.pccga"
+        setProperty("archivesBaseName", "${archivesBaseName}-$versionName")
+    }
+
+    // The galaxy plugin provides the platform key; without it debug keeps the debug key
+    def platformSigning = signingConfigs.findByName('platform')
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (platformSigning) signingConfig platformSigning
+        }
+        debug {
+            if (platformSigning) signingConfig platformSigning
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+dependencies {
+    implementation project(':baseutil')
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+}
+
+tasks.register("prepareKotlinBuildScriptModel") {}

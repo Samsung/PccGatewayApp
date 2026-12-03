@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      설치 확인용 런처 항목. debug 빌드에만 있어서 release 매니페스트에는 합쳐지지 않는다.
+      게이트웨이는 서비스뿐이라 이 항목이 없으면 기기에 깔렸는지 눈으로 확인할 방법이 없다.
+    -->
+    <application>
+        <activity
+            android:name=".debug.DebugActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@android:style/Theme.DeviceDefault.Light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

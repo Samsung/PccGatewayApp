@@ -1,0 +1,50 @@
+# gradle setting
+.gradle/
+gradle*
+!gradle.properties
+!gradlew
+!gradlew.bat
+!gradle/
+!gradle/wrapper/gradle-wrapper.*
+
+# Android Studio
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Github
+.Github/
+
+# build output
+build/
+
+# galaxy plugin - exclude sec folder, but include com/sec folder
+sec/
+!**/com/sec/
+.galaxy/
+
+# Local setting file
+local.properties
+
+##### Signing / Keystore
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+signing.properties
+
+##### Secret / API Key
+*.pem
+*.key
+*.env
+
+# AI Agents
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.claude/
+.codex/
+.gemini/

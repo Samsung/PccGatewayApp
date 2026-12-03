@@ -1,0 +1,94 @@
+// Samsung's internal build plugin: only on its build servers, so the public source builds without it
+try {
+    apply plugin: 'com.samsung.android.galaxy'
+} catch (org.gradle.api.plugins.UnknownPluginException ignored) {
+}
+
+
+project.ext {
+    versionProperties = new Properties()
+    // See version.properties for version information. (root/version.properties)
+    versionProperties.load(rootProject.file("version.properties").newReader())
+}
+
+if (pluginManager.hasPlugin('com.samsung.android.galaxy')) {
+    galaxy {
+        artifact {
+            baseName APPLICATION_ID
+
+            if (!pluginManager.hasPlugin("com.android.library")) {
+                version {
+                    packageID APPLICATION_ID
+                    type 2
+                    major versionProperties.major.toInteger()
+                    minor versionProperties.minor.toInteger()
+                    patch versionProperties.patch.toInteger()
+                    revision versionProperties.revision.toInteger()
+                }
+            }
+        }
+
+        analysis {
+            cqaEnabled true
+        }
+    }
+}
+
+android {
+    defaultConfig {
+        minSdkVersion MIN_SDK_VERSION
+        targetSdkVersion TARGET_SDK_VERSION
+
+        def majorVer = versionProperties.major.toInteger()
+        def minorVer = versionProperties.minor.toInteger()
+        def patchVer = versionProperties.patch.toInteger()
+
+        versionCode = majorVer * 100000000 + minorVer * 100000 + patchVer
+        versionName = String.format("%d.%d.%d", majorVer, minorVer, patchVer)
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+
+    testOptions {
+        unitTests {
+            returnDefaultValues = true
+            all {
+		//-Xshare:off -> OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+                jvmArgs '-Xshare:off'
+            }
+        }
+    }
+
+    buildFeatures {
+        aidl = true
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // Some builds are failing due to an Android Gradle Plugin bug.
+    // Apply the Workaround guided by Google.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 0
+        }
+    }
+}

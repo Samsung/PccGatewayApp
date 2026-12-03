@@ -1,0 +1,5 @@
+<resources>
+    <string name="debug_open_audit_log_dashboard">Open audit log dashboard</string>
+    <string name="debug_audit_log_dashboard_unavailable">Audit log dashboard is not available on this build</string>
+    <string name="debug_audit_log_dashboard_not_allowed">Not allowed to open the audit log dashboard</string>
+</resources>
